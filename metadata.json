@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Personal Budget Manager",
+  "description": "Full-stack personal finance coach with a file-system JSON database and Gemini-powered smart budget insights and Q\u0026A chat counseling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "Transaction": {
+      "title": "Transaction",
+      "description": "An individual financial record indicating funds received or spent",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique transaction key" },
+        "amount": { "type": "number", "description": "Monetary value of the transaction" },
+        "type": { "type": "string", "enum": ["income", "expense"], "description": "Flow classification" },
+        "category": { "type": "string", "description": "The category tag (e.g. Food, Utility, Salary)" },
+        "description": { "type": "string", "description": "Human readable narrative" },
+        "date": { "type": "string", "format": "date", "description": "Date of transaction: YYYY-MM-DD" },
+        "notes": { "type": "string", "description": "Optional notes context" }
+      },
+      "required": ["id", "amount", "type", "category", "description", "date"]
+    },
+    "BudgetLimit": {
+      "title": "BudgetLimit",
+      "description": "A monthly monetary limit set for spending on a specific category",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "description": "Target category tag" },
+        "limit": { "type": "number", "description": "Monthly capping threshold" }
+      },
+      "required": ["category", "limit"]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "A target fund representing a custom savings milestone",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique key identifier" },
+        "name": { "type": "string", "description": "Goal descriptive title" },
+        "target": { "type": "number", "description": "Ultimate savings checkpoint amount" },
+        "current": { "type": "number", "description": "Current funds accumulated" },
+        "targetDate": { "type": "string", "format": "date", "description": "Target completion date: YYYY-MM-DD" },
+        "description": { "type": "string", "description": "Supporting context text" }
+      },
+      "required": ["id", "name", "target", "current", "targetDate"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "General settings profile for active customer",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Displays profile name" },
+        "currency": { "type": "string", "description": "Global currency symbol" },
+        "monthlyIncomeTarget": { "type": "number", "description": "Target base earnings metric" }
+      },
+      "required": ["name", "currency", "monthlyIncomeTarget"]
+    }
+  },
+  "firestore": {
+    "/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "Global repository of user ledger entries"
+    },
+    "/budgets/{categoryId}": {
+      "schema": "BudgetLimit",
+      "description": "Limits allocated for financial containment"
+    },
+    "/goals/{goalId}": {
+      "schema": "SavingsGoal",
+      "description": "Monitored individual vacation, equipment or savings fund targets"
+    },
+    "/profile/{userId}": {
+      "schema": "UserProfile",
+      "description": "Global customization parameters for user workspace styling"
+    }
+  }
+}
